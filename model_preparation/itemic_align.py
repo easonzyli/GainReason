@@ -131,10 +131,7 @@ class MultiEvalTrainer(transformers.Trainer):
         super().__init__(*args, **kwargs)
 
     def _save_rng_state(self, output_dir):
-        # On OSS/FUSE mounts, concurrent os.makedirs(exist_ok=True) from all ranks
-        # can still raise FileExistsError because the post-mkdir isdir() check does
-        # not see the freshly created dir (eventual consistency). Serialize dir
-        # creation on the main process, sync with a barrier, and retry on EEXIST.
+       
         import time as _time
 
         if self.args.process_index == 0:
